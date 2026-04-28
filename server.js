@@ -25,7 +25,7 @@ db.defaults({
     } 
 }).write();
 
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname))); // Serve frontend files
